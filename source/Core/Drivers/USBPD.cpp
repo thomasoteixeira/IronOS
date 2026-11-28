@@ -152,8 +152,8 @@ bool parseCapabilitiesArray(const uint8_t numCaps, uint8_t *bestIndex, uint16_t 
       // Evaluate if it can produve sufficient current based on the TIP_RESISTANCE (ohms*10)
       // V=I*R -> V/I => minimum resistance, if our tip resistance is >= this then we can use this supply
 
-      int voltage_mv             = PD_PDV2MV(PD_PDO_SRC_FIXED_VOLTAGE_GET(lastCapabilities[i])); // voltage in mV units
-      int current_a_x100         = PD_PDO_SRC_FIXED_CURRENT_GET(lastCapabilities[i]);            // current in 10mA units
+      int voltage_mv     = PD_PDV2MV(PD_PDO_SRC_FIXED_VOLTAGE_GET(lastCapabilities[i])); // voltage in mV units
+      int current_a_x100 = PD_PDO_SRC_FIXED_CURRENT_GET(lastCapabilities[i]);            // current in 10mA units
       // A PDO advertising 0 A (or a zero-padded EPR slot) must not be selected: the division would
       // yield 0 on Cortex-M3, pass the resistance check, and leave the wattage limit at 0 (= unlimited)
       if (voltage_mv > 0 && current_a_x100 > 0) {
